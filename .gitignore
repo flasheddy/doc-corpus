@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Local configuration and outputs
+.env
+out/
+
+# SQLite state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/

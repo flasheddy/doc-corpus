@@ -1,0 +1,16 @@
+.git/
+.github/
+.venv/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+out/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.basedpyright/
+.pyright/
