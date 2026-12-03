@@ -6,7 +6,13 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "duckdb==2.0.1",
+    "duckdb-core-ext-fts==2.0.1",
+    "httpx>=0.28.0",
+    "pydantic>=2.9.0",
+    "selectolax>=0.3.21",
+]
 
 [project.scripts]
 doc-corpus = "doc_corpus.cli:main"
@@ -15,6 +21,7 @@ doc-corpus = "doc_corpus.cli:main"
 dev = [
     "basedpyright>=1.18.0",
     "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
     "ruff>=0.6.0",
 ]
 
@@ -76,3 +83,5 @@ reportUnreachable = "warning"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"

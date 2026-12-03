@@ -1,0 +1,112 @@
+[settings]
+user_agent = "doc-corpus/0.1.0"
+allowed_hosts = [
+    "docs.astral.sh",
+    "docs.helix-editor.com",
+    "opencode.ai",
+]
+timeout_seconds = 15.0
+max_concurrency_per_host = 4
+min_interval_seconds = 0.25
+max_response_bytes = 5242880
+corpus_dir = "out/corpus"
+state_db = "out/state.db"
+index_db = "out/index.duckdb"
+
+[[sources]]
+name = "uv"
+enabled = true
+discovery = "llms_txt"
+entry_url = "https://docs.astral.sh/uv/llms.txt"
+include_prefixes = ["https://docs.astral.sh/uv/"]
+format = "markdown"
+min_pages = 25
+max_pages = 200
+
+[[sources]]
+name = "ruff"
+enabled = true
+discovery = "llms_txt"
+entry_url = "https://docs.astral.sh/ruff/llms.txt"
+include_prefixes = ["https://docs.astral.sh/ruff/"]
+exclude_prefixes = ["https://docs.astral.sh/ruff/rules/"]
+format = "markdown"
+min_pages = 10
+max_pages = 200
+
+[[sources]]
+name = "ty"
+enabled = true
+discovery = "llms_txt"
+entry_url = "https://docs.astral.sh/ty/llms.txt"
+include_prefixes = ["https://docs.astral.sh/ty/"]
+format = "markdown"
+min_pages = 5
+max_pages = 150
+
+[[sources]]
+name = "helix"
+enabled = true
+discovery = "seed_links"
+entry_url = "https://docs.helix-editor.com/toc.html"
+include_prefixes = ["https://docs.helix-editor.com/"]
+exclude_prefixes = ["https://docs.helix-editor.com/toc.html"]
+link_selector = "ol.chapter a"
+format = "html"
+min_pages = 15
+max_pages = 150
+content_selector = "main"
+unwrap_selectors = ["a.header"]
+strip_selectors = ["nav"]
+
+[[sources]]
+name = "opencode"
+enabled = true
+discovery = "sitemap"
+entry_url = "https://opencode.ai/docs/sitemap.xml"
+include_prefixes = ["https://opencode.ai/docs/"]
+exclude_prefixes = [
+    "https://opencode.ai/docs/ar/",
+    "https://opencode.ai/docs/bs/",
+    "https://opencode.ai/docs/da/",
+    "https://opencode.ai/docs/de/",
+    "https://opencode.ai/docs/es/",
+    "https://opencode.ai/docs/fr/",
+    "https://opencode.ai/docs/it/",
+    "https://opencode.ai/docs/ja/",
+    "https://opencode.ai/docs/ko/",
+    "https://opencode.ai/docs/nb/",
+    "https://opencode.ai/docs/pl/",
+    "https://opencode.ai/docs/pt-br/",
+    "https://opencode.ai/docs/ru/",
+    "https://opencode.ai/docs/th/",
+    "https://opencode.ai/docs/tr/",
+    "https://opencode.ai/docs/zh-cn/",
+    "https://opencode.ai/docs/zh-tw/",
+]
+format = "html"
+min_pages = 50
+max_pages = 250
+content_selector = "article"
+unwrap_selectors = ['button[data-slot="heading-link"]']
+strip_selectors = [
+    'footer[data-slot="article-footer"]',
+    'div[data-slot="code-head"]',
+    'button[data-slot="code-copy"]',
+    'span[data-slot="heading-copied"]',
+]
+
+[[sources]]
+name = "ruff_rules"
+enabled = false
+discovery = "seed_links"
+entry_url = "https://docs.astral.sh/ruff/rules/"
+include_prefixes = ["https://docs.astral.sh/ruff/rules/"]
+exclude_regex = '^https://docs\.astral\.sh/ruff/rules/?$'
+link_selector = "article a[href]"
+format = "html"
+min_pages = 800
+max_pages = 1500
+content_selector = "article"
+unwrap_selectors = ["a.toclink"]
+strip_selectors = ["a.headerlink"]
