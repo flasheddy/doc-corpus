@@ -12,6 +12,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 COPY pyproject.toml uv.lock .python-version README.md LICENSE ./
 RUN uv sync --frozen --no-dev --no-install-project
 
+COPY sources.toml ./
 COPY src ./src
 RUN uv sync --frozen --no-dev
 

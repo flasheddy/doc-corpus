@@ -48,4 +48,16 @@ secrets:
 # Host-only markdown lint; intentionally excluded from `check` for CI parity
 [group("verify")]
 lint-md:
-    rumdl fmt --check README.md data_dictionary.md
+    rumdl check README.md data_dictionary.md docs/specs/doc-corpus-v1.md
+    rumdl fmt --check README.md data_dictionary.md docs/specs/doc-corpus-v1.md
+
+# Preview discovery without writing outputs
+[group("corpus")]
+preview:
+    uv run --frozen --no-sync doc-corpus sync --dry-run
+
+# Sync the default manifest into out/
+[group("corpus")]
+run:
+    mkdir -p out
+    uv run --frozen --no-sync doc-corpus sync

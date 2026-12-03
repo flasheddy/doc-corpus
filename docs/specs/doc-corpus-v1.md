@@ -51,7 +51,7 @@ Every module owns a concrete runtime responsibility with zero placeholder stubs 
 | :--- | :--- |
 | `__init__.py` | Package version metadata (`package_version`) |
 | `__main__.py` | `python -m doc_corpus` entry point |
-| `boundary.py` | Existing vendored stdlib guards (`validate_https_url`, `normalize_host`, `atomic_write_text`, `atomic_write_bytes`, `load_dotenv`, `BoundaryError`) — **reused unmodified** (`validate_https_url`, `normalize_host`, `atomic_write_text`, and `BoundaryError` are called by runtime modules; `load_dotenv` is not invoked by the CLI since v1 consumes zero environment variables). v1 is keyless: `boundary.py` and `.env.example` remain untouched. |
+| `boundary.py` | Existing vendored stdlib guards (`validate_https_url`, `normalize_host`, `atomic_write_text`, `atomic_write_bytes`, `load_dotenv`, `BoundaryError`) — **reused unmodified** (`validate_https_url`, `normalize_host`, `atomic_write_text`, and `BoundaryError` are called by runtime modules; `load_dotenv` is not invoked by the CLI since v1 consumes zero environment variables). v1 is keyless: `boundary.py` remains untouched and no `.env.example` ships. |
 | `exit_codes.py` | Existing canonical exit codes (`0`, `1`, `3`, `64`, `69`) and `resolve_batch_exit` — **reused unmodified** |
 | `config.py` | `tomllib` manifest loader, path resolution, and strict frozen Pydantic `CorpusConfig` models |
 | `models.py` | Strict frozen Pydantic domain records (`DiscoveredPage`, `ExtractedDocument`, `CorpusDocument`, `IndexedSection`, `SearchHit`, `SourceSyncResult`, `SyncReport`, `StatusReport`); report and search field lists are frozen in §7.3 |

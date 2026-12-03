@@ -1,5 +1,7 @@
 # doc-corpus
 
+[![Verify](https://github.com/flasheddy/doc-corpus/actions/workflows/ci.yml/badge.svg)](https://github.com/flasheddy/doc-corpus/actions/workflows/ci.yml)
+
 `doc-corpus` is a deterministic, manifest-driven documentation crawler. It mirrors discovered pages into canonical Markdown files, tracks crawl state in SQLite, and builds a rebuildable DuckDB full-text search index with optional Parquet export. Indexing and search are fully offline; only `sync` uses the network.
 
 All configuration lives in `sources.toml`. v1 reads no environment variables or `.env` files.
