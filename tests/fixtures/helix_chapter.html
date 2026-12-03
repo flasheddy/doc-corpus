@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keymap</title>
+</head>
+<body>
+  <main>
+    <h1><a class="header" href="#keymap">Keymap</a></h1>
+    <p>Keymap description.</p>
+    <table>
+      <thead>
+        <tr><th>Mode</th><th>Key</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Normal</td><td><code>h</code></td><td>Move left</td></tr>
+        <tr><td>Insert</td><td><code>Esc</code></td><td>Normal mode<br>again</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>First
+        <ul>
+          <li>Nested</li>
+        </ul>
+      </li>
+      <li>Second</li>
+    </ul>
+    <div class="highlight"><pre><code class="language-toml">[keys.normal]
+h = "move_char_left"</code></pre></div>
+  </main>
+</body>
+</html>

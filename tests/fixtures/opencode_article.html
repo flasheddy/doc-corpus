@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Getting Started</title>
+</head>
+<body>
+  <article>
+    <h1><button data-slot="heading-link">Getting Started</button><span data-slot="heading-copied">Copied</span></h1>
+    <p>Intro paragraph.</p>
+    <hr>
+    <h2><button data-slot="heading-link">Install</button></h2>
+    <div data-slot="code-head"><span>bash</span></div>
+    <pre><code>npm install
+```
+embedded triple backticks
+```</code></pre>
+    <button data-slot="code-copy">Copy</button>
+    <footer data-slot="article-footer">Footer</footer>
+  </article>
+</body>
+</html>

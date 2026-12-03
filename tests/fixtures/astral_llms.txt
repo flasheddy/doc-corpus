@@ -1,0 +1,15 @@
+# Astral documentation
+
+- [**Getting Started**](https://docs.astral.sh/uv/getting-started/installation.md) - Install uv.
+- [`CLI Reference`](https://docs.astral.sh/uv/reference/cli.md) - Command-line interface.
+- [**Bold** and *italic*](https://docs.astral.sh/uv/guides/style.md) - Formatting markers.
+- [Parenthesized](https://docs.astral.sh/uv/foo_(bar)/page.md) - Balanced parentheses.
+- [Relative](getting-started/next-steps.md) - Relative destination.
+- [Fragment duplicate](https://docs.astral.sh/uv/getting-started/installation.md#install) - Duplicate after fragment.
+- [Query](https://docs.astral.sh/uv/guides/query.md?plain=1) - Query must be skipped.
+- [Excluded prefix](https://docs.astral.sh/uv/rules/rule.md) - Excluded prefix.
+- [Excluded regex](https://docs.astral.sh/uv/guides/skip-me.md) - Excluded regex.
+
+```text
+- [Fenced](https://docs.astral.sh/uv/fenced.md) - Must be ignored.
+```
