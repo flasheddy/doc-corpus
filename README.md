@@ -1,60 +1,91 @@
-# Standalone Python Package
+# doc-corpus
 
-A reproducible Python CLI package for client deliverables. It uses only public PyPI dependencies, pins the environment with `uv.lock`, and ships a non-root container image.
+`doc-corpus` is a deterministic, manifest-driven documentation crawler. It mirrors discovered pages into canonical Markdown files, tracks crawl state in SQLite, and builds a rebuildable DuckDB full-text search index with optional Parquet export. Indexing and search are fully offline; only `sync` uses the network.
 
-## Prerequisites
+All configuration lives in `sources.toml`. v1 reads no environment variables or `.env` files.
+
+## Requirements
 
 - Python 3.13+
 - [uv](https://docs.astral.sh/uv/)
-- [just](https://github.com/casey/just)
-- [gitleaks](https://github.com/gitleaks/gitleaks)
 - Docker (optional)
 
 ## Quick start
 
 ```bash
 uv sync --frozen
-just check
+uv run doc-corpus validate
+uv run doc-corpus sync
+uv run doc-corpus search "installation"
+uv run doc-corpus status
+uv run doc-corpus index --parquet out/sections.parquet
 ```
 
-`just check` verifies the lockfile, Ruff formatting and linting, basedpyright, secrets, and pytest. `just lint-md` is an optional host-only Markdown check.
+[`sources.toml`](sources.toml) defines the default sources and output paths. Relative output paths resolve from the manifest directory.
 
-## CLI
+## Commands
 
-```bash
-uv run doc-corpus --help
-uv run doc-corpus --version
-uv run doc-corpus
-```
+| Command | Options |
+| :--- | :--- |
+| `doc-corpus` | Print help and exit `0`. |
+| `doc-corpus --help` | Print help and exit `0`. |
+| `doc-corpus --version` | Print `doc-corpus <version>` and exit `0`. |
+| `validate` | `[--config PATH] [--json]` |
+| `sync` | `[--config PATH] [--source NAME ...] [--dry-run] [--prune] [--no-index] [--json]` |
+| `index` | `[--config PATH] [--parquet PATH] [--json]` |
+| `search` | `<query> [--config PATH] [--source NAME] [--limit N] [--json]` |
+| `status` | `[--config PATH] [--json]` |
 
-`--help` and `--version` exit `0`. A no-argument invocation also exits `0`; invalid arguments exit `64`.
+`sync --dry-run` performs discovery and state comparison without writing files or databases. `sync --prune` removes stale corpus files after a successful state commit. `sync --no-index` skips the post-sync index rebuild.
+
+An explicit `--source NAME` runs that source even when it is disabled in the manifest. `search --limit` defaults to `10` and accepts `1..100`.
+
+## Outputs
+
+| Path | Contents |
+| :--- | :--- |
+| `out/corpus/<source>/<slug>.md` | Canonical Markdown with JSON-quoted frontmatter. |
+| `out/state.db` | SQLite crawl state and sync telemetry. |
+| `out/index.duckdb` | Disposable DuckDB full-text search index. |
+| `out/sections.parquet` | Optional Parquet export of the index sections. |
+
+See [`data_dictionary.md`](data_dictionary.md) for the exact frontmatter, SQLite, DuckDB, Parquet, and JSON output schemas.
+
+Every subcommand accepts `--json` and writes one UTF-8 JSON document to stdout. Parser syntax errors print usage to stderr and exit `64` without JSON.
 
 ## Exit codes
 
-| Exit Code | Symbol | Meaning |
-| :--- | :--- | :--- |
-| `0` | `SUCCESS` | Command completed successfully. |
-| `1` | `SCHEMA_ERROR` | Record failed strict schema validation. |
-| `3` | `EMPTY_BATCH` | Zero records extracted. |
-| `64` | `EX_USAGE` | Invalid CLI arguments or missing target inputs. |
-| `69` | `EX_UNAVAILABLE` | Required runtime dependency unavailable. |
-
-## Development
-
-1. Add the approved feature spec under `docs/specs/`.
-2. Add sanitized fixtures and tests under `tests/`.
-3. Run `just check` before handoff.
-
-Output schemas are documented in [`data_dictionary.md`](data_dictionary.md). Replace the placeholder entries there when the package starts emitting datasets.
+| Code | Meaning |
+| :--- | :--- |
+| `0` | Success. |
+| `1` | Manifest, discovery, extraction, frontmatter, or hash validation error. |
+| `3` | Empty batch: no enabled sources, zero discovered URLs, or no Markdown documents. |
+| `64` | Usage error: invalid arguments, unknown source, unsafe output path, or missing required input. |
+| `69` | Runtime unavailable: upstream HTTP failure, transport error, SQLite/DuckDB error, missing extension, or Parquet failure. |
 
 ## Container
 
 ```bash
 docker build -t doc-corpus:latest .
-docker run --rm --read-only doc-corpus:latest --help
+docker run --rm --read-only doc-corpus:latest validate
+mkdir -p out
+docker run --rm --read-only -v "$PWD/out:/app/out" doc-corpus:latest sync
 ```
 
-The image runs as a non-root user. Mount a writable volume at `/app/out` when the CLI writes output files.
+The image runs as the non-root `appuser` and includes `/app/sources.toml`, so `validate` and `sync` work against the default manifest and `/app/out`.
+
+With `--read-only`, mount a writable volume at `/app/out` for `sync` and `index`. Mount it for `status` or `sync --dry-run` too when `/app/out/state.db` already exists: SQLite read-only WAL connections may create or map `-shm` files in the database directory. `immutable=1` is not used.
+
+## Development
+
+```bash
+just check
+just lint-md
+just preview
+just run
+```
+
+`just check` runs the offline verification suite. `just lint-md` checks Markdown on the host. `just preview` performs a dry-run sync. `just run` creates `out/` and performs a full sync.
 
 ## License
 
