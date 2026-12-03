@@ -19,6 +19,9 @@ out/
 *.db-shm
 *.sqlite*
 
+# DuckDB index and WAL/temp files
+*.duckdb*
+
 # Tool caches
 .ruff_cache/
 .pytest_cache/
